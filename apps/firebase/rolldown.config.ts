@@ -1,8 +1,16 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'rolldown';
-import packageJson from './package.json' with { type: 'json' };
 
-// Installed at runtime instead of bundled (native addons, dynamic requires).
-const dependencies = Object.keys(packageJson.dependencies);
+const readDeps = (path: string): Record<string, string> =>
+  JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
+    .dependencies ?? {};
+
+const dependencies = Object.fromEntries(
+  Object.entries({
+    ...readDeps('../../packages/backend/package.json'),
+    ...readDeps('./package.json'),
+  }).filter(([, version]) => !version.startsWith('workspace:')),
+);
 
 export default defineConfig([
   {
@@ -10,12 +18,34 @@ export default defineConfig([
     platform: 'node',
     tsconfig: 'tsconfig.app.json',
     external: (id) =>
-      dependencies.some((dep) => id === dep || id.startsWith(`${dep}/`)),
+      Object.keys(dependencies).some(
+        (dep) => id === dep || id.startsWith(`${dep}/`),
+      ),
     output: {
       dir: 'dist',
       cleanDir: true,
-      format: 'esm',
+      format: 'cjs',
+      entryFileNames: 'index.cjs',
       sourcemap: true,
     },
+    plugins: [
+      {
+        name: 'firebase-manifest',
+        generateBundle() {
+          const manifest = {
+            name: 'liturgo-firebase',
+            private: true,
+            main: 'index.cjs',
+            engines: { node: '24' },
+            dependencies,
+          };
+          this.emitFile({
+            type: 'asset',
+            fileName: 'package.json',
+            source: JSON.stringify(manifest, null, 2),
+          });
+        },
+      },
+    ],
   },
 ]);

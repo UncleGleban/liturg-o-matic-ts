@@ -1,0 +1,21 @@
+{
+  "functions": [
+    {
+      "source": "apps/firebase/dist",
+      "codebase": "liturgo",
+      "runtime": "nodejs24",
+      "ignore": ["node_modules", ".git", "*.log", "*.local"],
+      "predeploy": ["pnpm nx build @liturgo/firebase"]
+    }
+  ],
+  "firestore": {
+    "rules": "apps/firebase/firestore.rules",
+    "indexes": "apps/firebase/firestore.indexes.json"
+  },
+  "emulators": {
+    "functions": { "port": 5001 },
+    "firestore": { "port": 8787 },
+    "auth": { "port": 9099 },
+    "ui": { "enabled": true }
+  }
+}

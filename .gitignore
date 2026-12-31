@@ -16,6 +16,7 @@ node_modules
 *.launch
 .settings/
 *.sublime-workspace
+.firebase/
 
 # IDE - VSCode
 .vscode/*
@@ -33,6 +34,9 @@ npm-debug.log
 yarn-error.log
 testem.log
 /typings
+
+# Logs
+*.log
 
 # System Files
 .DS_Store

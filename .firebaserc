@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "liturg-o-matic-staging",
+    "staging": "liturg-o-matic-staging"
+  }
+}

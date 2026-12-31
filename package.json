@@ -6,9 +6,11 @@
   "private": true,
   "scripts": {
     "build": "nx run-many -t build",
-    "typecheck": "nx run-many -t typecheck",
+    "fbase:deploy": "nx deploy @liturgo/firebase",
+    "fbase:serve": "nx serve @liturgo/firebase",
+    "serve": "nx serve @liturgo/backend",
     "test": "nx run-many -t test",
-    "serve": "nx serve @liturgo/backend"
+    "typecheck": "nx run-many -t typecheck"
   },
   "devDependencies": {
     "@nx/js": "24.2.1",
