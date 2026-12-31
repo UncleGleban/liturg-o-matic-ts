@@ -46,6 +46,12 @@
         "testTargetName": "test",
         "ciTargetName": "test-ci"
       }
+    },
+    {
+      "plugin": "@nx/rolldown/plugin",
+      "options": {
+        "buildTargetName": "build"
+      }
     }
   ],
   "targetDefaults": {

@@ -1,6 +1,12 @@
 {
   "name": "@liturgo/backend",
   "version": "0.0.1",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
   "private": true,
   "type": "module",
   "dependencies": {
