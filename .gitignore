@@ -49,3 +49,7 @@ Thumbs.db
 .claude/settings.local.json
 vitest.config.*.timestamp*
 .vitest
+
+.angular
+
+__screenshots__/

@@ -13,15 +13,22 @@
     "typecheck": "nx run-many -t typecheck"
   },
   "devDependencies": {
+    "@angular-devkit/core": "~22.3.2",
+    "@angular-devkit/schematics": "~22.3.2",
+    "@angular/build": "~22.3.2",
+    "@nx/angular": "24.2.1",
     "@nx/js": "24.2.1",
     "@nx/node": "24.2.1",
     "@nx/rolldown": "24.2.1",
     "@nx/vitest": "24.2.1",
+    "@nx/web": "24.2.1",
+    "@schematics/angular": "~22.3.2",
     "@swc/helpers": "~0.5.18",
     "@types/express": "^5.0.0",
     "@types/node": "^22.0.0",
     "@vitest/coverage-v8": "~5.0.1",
     "firebase-tools": "^16.0.1",
+    "jsdom": "^27.1.0",
     "nx": "24.2.1",
     "prettier": "~3.6.2",
     "rolldown": "^1.2.0",
@@ -31,6 +38,13 @@
     "vitest": "~5.0.1"
   },
   "dependencies": {
-    "express": "^5.1.0"
+    "@angular/common": "~22.3.0",
+    "@angular/compiler": "~22.3.0",
+    "@angular/core": "~22.3.0",
+    "@angular/forms": "~22.3.0",
+    "@angular/platform-browser": "~22.3.0",
+    "@angular/router": "~22.3.0",
+    "express": "^5.1.0",
+    "rxjs": "~7.8.0"
   }
 }
