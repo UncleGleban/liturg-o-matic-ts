@@ -6,17 +6,18 @@
   "nx": {
     "targets": {
       "serve": {
-        "command": "firebase emulators:start --only functions,firestore,auth",
+        "command": "firebase emulators:start --only functions,firestore,auth,hosting",
         "options": {
           "cwd": "."
         },
         "dependsOn": [
-          "build"
+          "build",
+          "@liturgo/angular:build"
         ],
         "continuous": true
       },
       "deploy": {
-        "command": "firebase deploy --only functions --project staging",
+        "command": "firebase deploy --only functions,hosting --project staging",
         "options": {
           "cwd": "."
         }

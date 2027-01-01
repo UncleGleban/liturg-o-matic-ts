@@ -10,7 +10,9 @@
     "fbase:serve": "nx serve @liturgo/firebase",
     "serve": "nx serve @liturgo/backend",
     "test": "nx run-many -t test",
-    "typecheck": "nx run-many -t typecheck"
+    "typecheck": "nx run-many -t typecheck",
+    "web:serve": "nx serve @liturgo/angular",
+    "web:build": "nx build @liturgo/angular"
   },
   "devDependencies": {
     "@angular-devkit/core": "~22.3.2",
